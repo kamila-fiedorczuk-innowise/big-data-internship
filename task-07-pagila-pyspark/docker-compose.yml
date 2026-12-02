@@ -32,6 +32,7 @@ services:
     volumes:
       - ./src:/opt/app:ro
       - ./jars:/opt/jars:ro
+      - ./conf/log4j2.properties:/opt/spark/conf/log4j2.properties:ro
     command: >
       /opt/spark/bin/spark-submit
       --jars /opt/jars/postgresql-42.7.4.jar
