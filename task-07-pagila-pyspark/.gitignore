@@ -1,0 +1,8 @@
+# Pagila dump files (large, downloaded from the official release)
+data/
+
+# JDBC driver binary (downloaded from Maven Central)
+jars/
+
+# Local secrets
+.env
