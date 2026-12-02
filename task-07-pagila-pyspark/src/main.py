@@ -1,4 +1,5 @@
 from query_01_films_per_category import films_per_category
+from query_02_top_actors_by_rentals import top_actors_by_rentals
 from spark_utils import create_spark_session
 
 
@@ -7,6 +8,8 @@ def main():
 
     print("Query 1: number of films in each category")
     films_per_category(spark).show()
+    print("Query 2: top 10 actors by number of rentals")
+    top_actors_by_rentals(spark).show()
 
     spark.stop()
 
