@@ -4,6 +4,7 @@ from query_03_top_category_by_spending import top_category_by_spending
 from query_04_films_not_in_inventory import films_not_in_inventory
 from query_05_top_children_actors import top_children_actors
 from query_06_customers_per_city import customers_per_city
+from query_07_top_category_by_rental_hours import top_category_by_rental_hours
 from spark_utils import create_spark_session
 
 
@@ -22,6 +23,8 @@ def main():
     top_children_actors(spark).show()
     print("Query 6: active and inactive customers per city")
     customers_per_city(spark).show()
+    print("Query 7: top category by rental hours for two groups of cities")
+    top_category_by_rental_hours(spark).show()
 
     spark.stop()
 
