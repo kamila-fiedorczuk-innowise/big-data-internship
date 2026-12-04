@@ -34,3 +34,9 @@ variable "owner" {
     error_message = "owner must be 1-63 chars: lowercase letters, digits, hyphens and underscores."
   }
 }
+
+variable "force_destroy" {
+  type        = bool
+  description = "Allow Terraform to delete non-empty buckets. Keep false to protect data."
+  default     = false
+}
