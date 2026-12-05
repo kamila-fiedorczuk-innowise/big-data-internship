@@ -32,3 +32,8 @@ output "weather_airflow_sa_email" {
   description = "Email of the Airflow service account."
   value       = google_service_account.weather_airflow.email
 }
+
+output "function_url" {
+  description = "HTTPS URL of the weather ingestion Cloud Function."
+  value       = google_cloudfunctions2_function.fetch_weather.service_config[0].uri
+}

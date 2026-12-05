@@ -50,3 +50,14 @@ variable "developer_email" {
     error_message = "developer_email must look like name@domain.tld."
   }
 }
+
+variable "weather_location" {
+  type        = string
+  description = "City name passed to the weather API and used in the bronze object path."
+  default     = "warsaw"
+
+  validation {
+    condition     = can(regex("^[a-z-]+$", var.weather_location))
+    error_message = "weather_location must contain only lowercase letters and hyphens."
+  }
+}

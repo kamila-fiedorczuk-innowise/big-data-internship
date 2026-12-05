@@ -6,6 +6,7 @@
 crash.log
 *.tfvars
 !terraform.tfvars.example
+.build/
 
 # Secrets and local environment
 .env
