@@ -40,3 +40,13 @@ variable "force_destroy" {
   description = "Allow Terraform to delete non-empty buckets. Keep false to protect data."
   default     = false
 }
+
+variable "developer_email" {
+  type        = string
+  description = "Email of the developer who impersonates the Airflow service account."
+
+  validation {
+    condition     = can(regex("^[^@ ]+@[^@ ]+\\.[^@ ]+$", var.developer_email))
+    error_message = "developer_email must look like name@domain.tld."
+  }
+}

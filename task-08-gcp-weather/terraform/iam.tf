@@ -29,3 +29,45 @@ resource "google_service_account" "weather_airflow" {
 
   depends_on = [google_project_service.apis]
 }
+
+resource "google_secret_manager_secret_iam_member" "function_secret_accessor" {
+  secret_id = google_secret_manager_secret.tomorrow_api_key.secret_id
+  role      = "roles/secretmanager.secretAccessor"
+  member    = "serviceAccount:${google_service_account.weather_function.email}"
+}
+
+resource "google_storage_bucket_iam_member" "function_data_writer" {
+  bucket = google_storage_bucket.data.name
+  role   = "roles/storage.objectCreator"
+  member = "serviceAccount:${google_service_account.weather_function.email}"
+}
+
+resource "google_project_iam_member" "function_builder" {
+  project = var.project_id
+  role    = "roles/cloudbuild.builds.builder"
+  member  = "serviceAccount:${google_service_account.weather_function_build.email}"
+}
+
+resource "google_storage_bucket_iam_member" "airflow_data_reader" {
+  bucket = google_storage_bucket.data.name
+  role   = "roles/storage.objectViewer"
+  member = "serviceAccount:${google_service_account.weather_airflow.email}"
+}
+
+resource "google_storage_bucket_iam_member" "airflow_data_writer" {
+  bucket = google_storage_bucket.data.name
+  role   = "roles/storage.objectCreator"
+  member = "serviceAccount:${google_service_account.weather_airflow.email}"
+}
+
+resource "google_project_iam_member" "airflow_bigquery" {
+  project = var.project_id
+  role    = "roles/bigquery.jobUser"
+  member  = "serviceAccount:${google_service_account.weather_airflow.email}"
+}
+
+resource "google_service_account_iam_member" "developer_impersonates_airflow" {
+  service_account_id = google_service_account.weather_airflow.name
+  role               = "roles/iam.serviceAccountTokenCreator"
+  member             = "user:${var.developer_email}"
+}
