@@ -78,3 +78,9 @@ resource "google_cloud_run_v2_service_iam_member" "scheduler_invokes_function" {
   role     = "roles/run.invoker"
   member   = "serviceAccount:${google_service_account.weather_scheduler.email}"
 }
+
+resource "google_bigquery_dataset_iam_member" "airflow_weather_editor" {
+  dataset_id = google_bigquery_dataset.weather_gold.dataset_id
+  role       = "roles/bigquery.dataEditor"
+  member     = "serviceAccount:${google_service_account.weather_airflow.email}"
+}

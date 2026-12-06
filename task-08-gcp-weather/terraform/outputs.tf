@@ -37,3 +37,8 @@ output "function_url" {
   description = "HTTPS URL of the weather ingestion Cloud Function."
   value       = google_cloudfunctions2_function.fetch_weather.service_config[0].uri
 }
+
+output "gold_table_id" {
+  description = "Full ID of the gold BigQuery table (project.dataset.table)."
+  value       = "${var.project_id}.${google_bigquery_dataset.weather_gold.dataset_id}.${google_bigquery_table.realtime_weather.table_id}"
+}
