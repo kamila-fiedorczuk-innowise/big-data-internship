@@ -61,3 +61,9 @@ variable "weather_location" {
     error_message = "weather_location must contain only lowercase letters and hyphens."
   }
 }
+
+variable "scheduler_paused" {
+  type        = bool
+  description = "Pause the Cloud Scheduler job. Set to false to call the function every 10 minutes."
+  default     = true
+}

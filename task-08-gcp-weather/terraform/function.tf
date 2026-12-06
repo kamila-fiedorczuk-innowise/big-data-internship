@@ -44,3 +44,23 @@ resource "google_cloudfunctions2_function" "fetch_weather" {
 
   depends_on = [google_project_iam_member.function_builder]
 }
+
+resource "google_cloud_scheduler_job" "fetch_weather_schedule" {
+  name      = "fetch-weather-every-10-min"
+  region    = var.region
+  schedule  = "*/10 * * * *"
+  time_zone = "Etc/UTC"
+  paused    = var.scheduler_paused
+
+  http_target {
+    http_method = "POST"
+    uri         = google_cloudfunctions2_function.fetch_weather.service_config[0].uri
+
+    oidc_token {
+      service_account_email = google_service_account.weather_scheduler.email
+      audience              = google_cloudfunctions2_function.fetch_weather.service_config[0].uri
+    }
+  }
+
+  depends_on = [google_cloud_run_v2_service_iam_member.scheduler_invokes_function]
+}

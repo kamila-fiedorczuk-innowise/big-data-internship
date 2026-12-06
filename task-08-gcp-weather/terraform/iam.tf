@@ -71,3 +71,10 @@ resource "google_service_account_iam_member" "developer_impersonates_airflow" {
   role               = "roles/iam.serviceAccountTokenCreator"
   member             = "user:${var.developer_email}"
 }
+
+resource "google_cloud_run_v2_service_iam_member" "scheduler_invokes_function" {
+  name     = google_cloudfunctions2_function.fetch_weather.service_config[0].service
+  location = var.region
+  role     = "roles/run.invoker"
+  member   = "serviceAccount:${google_service_account.weather_scheduler.email}"
+}
