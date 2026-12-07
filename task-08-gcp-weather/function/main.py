@@ -11,7 +11,7 @@ from google.cloud import secretmanager, storage
 TOMORROW_REALTIME_URL = "https://api.tomorrow.io/v4/weather/realtime"
 REQUEST_TIMEOUT_SECONDS = 10
 
-logging.basicConfig(level=logging.INFO)
+logging.basicConfig(level=logging.INFO, force=True)
 logger = logging.getLogger(__name__)
 
 
