@@ -1,23 +1,27 @@
 """Pure transformation logic for the weather silver pipeline (no Airflow imports)."""
 
+import csv
+import io
 import logging
 
 logger = logging.getLogger(__name__)
 
-SILVER_COLUMNS = [
-    "source_object",
-    "event_time",
-    "location_name",
-    "location_lat",
-    "location_lon",
-    "location_type",
-    "ingested_at_utc",
-    "weather_temperature",
-    "weather_humidity",
-    "weather_windSpeed",
-    "weather_cloudCover",
-    "weather_precipitationProbability",
+GOLD_SCHEMA = [
+    {"name": "source_object", "type": "STRING", "mode": "REQUIRED"},
+    {"name": "event_time", "type": "TIMESTAMP", "mode": "REQUIRED"},
+    {"name": "location_name", "type": "STRING", "mode": "REQUIRED"},
+    {"name": "location_lat", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "location_lon", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "location_type", "type": "STRING", "mode": "NULLABLE"},
+    {"name": "ingested_at_utc", "type": "TIMESTAMP", "mode": "REQUIRED"},
+    {"name": "weather_temperature", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "weather_humidity", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "weather_windSpeed", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "weather_cloudCover", "type": "FLOAT", "mode": "NULLABLE"},
+    {"name": "weather_precipitationProbability", "type": "FLOAT", "mode": "NULLABLE"},
 ]
+
+SILVER_COLUMNS = [field["name"] for field in GOLD_SCHEMA]
 
 NUMERIC_RANGES = {
     "temperature": (-90, 70),
@@ -52,6 +56,9 @@ def flatten_record(payload: dict, source_object: str, ingested_at_utc: str) -> d
 
 def validate_record(payload: dict) -> list[str]:
     """Return a list of validation errors for one API response (empty list = valid)."""
+    if not isinstance(payload, dict):
+        return ["payload is not a JSON object"]
+
     errors = []
 
     data = payload.get("data")
@@ -96,3 +103,12 @@ def deduplicate(rows: list[dict]) -> list[dict]:
         seen.add(key)
         unique_rows.append(row)
     return unique_rows
+
+
+def rows_to_csv(rows: list[dict]) -> str:
+    """Serialize weather rows to CSV text with a header, in SILVER_COLUMNS order."""
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=SILVER_COLUMNS)
+    writer.writeheader()
+    writer.writerows(rows)
+    return buffer.getvalue()
