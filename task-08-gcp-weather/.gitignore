@@ -1,0 +1,18 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+crash.log
+*.tfvars
+!terraform.tfvars.example
+.build/
+
+# Secrets and local environment
+.env
+*-key.json
+credentials*.json
+
+# Airflow
+airflow/logs/
+airflow/config/
