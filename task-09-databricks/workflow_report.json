@@ -1,0 +1,128 @@
+{
+    "generated_at": "2026-12-31T16:41:10.226174+00:00",
+    "overall_status": "SUCCESS",
+    "tables_checked": 20,
+    "tables_not_successful": 0,
+    "tables": [
+        {
+            "table": "workspace.bronze.taxi",
+            "row_count": 2964624,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.bronze.drivers",
+            "row_count": 1040,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.bronze.users",
+            "row_count": 2,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.silver.taxi",
+            "row_count": 2723805,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.silver.drivers",
+            "row_count": 849,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.silver.users",
+            "row_count": 2,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.gold.taxi_metrics",
+            "row_count": 672,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.gold.driver_metrics",
+            "row_count": 40,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.gold.user_metrics",
+            "row_count": 1,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.gold.enriched_trips",
+            "row_count": 2723805,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.dlt_pipeline.bronze_trips",
+            "row_count": 2964624,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.dlt_pipeline.bronze_drivers",
+            "row_count": 1060,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.dlt_pipeline.bronze_users",
+            "row_count": 2,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.dlt_pipeline.silver_trips",
+            "row_count": 2723805,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.dlt_pipeline.silver_drivers",
+            "row_count": 864,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.dlt_pipeline.silver_users",
+            "row_count": 2,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.dlt_pipeline.gold_taxi_metrics",
+            "row_count": 672,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.dlt_pipeline.gold_driver_metrics",
+            "row_count": 40,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.dlt_pipeline.gold_user_metrics",
+            "row_count": 1,
+            "status": "SUCCESS",
+            "error": null
+        },
+        {
+            "table": "workspace.dlt_pipeline.gold_enriched_trips",
+            "row_count": 2723805,
+            "status": "SUCCESS",
+            "error": null
+        }
+    ]
+}
