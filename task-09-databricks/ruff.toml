@@ -1,0 +1,22 @@
+# Names provided by the Databricks runtime or by notebooks/00_config
+builtins = [
+    "dbutils",
+    "display",
+    "spark",
+    "CATALOG",
+    "BRONZE_SCHEMA",
+    "SILVER_SCHEMA",
+    "GOLD_SCHEMA",
+    "LANDING_PATH",
+    "TAXI_PATH",
+    "USERS_PATH",
+    "DRIVERS_PATH",
+    "DRIVERS_CHECKPOINT_PATH",
+]
+
+# SQL-only cells with the Databricks %sql magic cannot be parsed as Python
+extend-exclude = ["notebooks/01_setup.ipynb"]
+
+[lint.per-file-ignores]
+# The report has to continue when a single table fails
+"notebooks/08_report.ipynb" = ["BLE001"]
